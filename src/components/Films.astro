@@ -1,0 +1,75 @@
+---
+import { FaInstagram } from 'react-icons/fa6';
+import Photo from './Photo.astro';
+import { filmsPoster, site } from '../data/site';
+---
+
+<section
+  id="films"
+  aria-labelledby="films-heading"
+  class="bg-ink px-6 py-24 text-paper sm:px-10 md:py-32"
+>
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <p class="font-editorial text-lg text-mist md:text-xl">Moving frames &amp; sound</p>
+        <h2
+          id="films-heading"
+          class="font-display mt-1 text-3xl font-normal tracking-tight text-paper md:text-5xl"
+        >
+          Wedding Films
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-mist">
+        Cinematic teasers, handwritten vows, and lived-in music cut with unhurried rhythm.
+      </p>
+    </div>
+
+    <a
+      href={site.instagramReelsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Watch Dreams Creations wedding reels on Instagram"
+      class="group relative block aspect-[16/10] w-full overflow-hidden rounded-sm border border-mist/20 md:aspect-[21/9]"
+    >
+      <div id="films-parallax-wrap" class="h-[118%] w-full -translate-y-[9%] will-change-transform">
+        <Photo
+          name={filmsPoster.name}
+          alt={filmsPoster.alt}
+          objectPosition={filmsPoster.objectPosition}
+          sizes="(max-width: 768px) 100vw, 90vw"
+          class="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <!-- Cinema vignette & frame marks -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/35"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute top-4 left-4 flex items-center gap-3 text-[10px] tracking-[0.25em] uppercase text-paper/75 sm:top-6 sm:left-6"
+        aria-hidden="true"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-gold" />
+        <span>Reels Archive</span>
+      </div>
+
+      <!-- Center play emblem + CTA -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <span
+          class="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/45 bg-ink/55 text-paper backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:border-gold group-hover:text-gold sm:h-20 sm:w-20"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="translate-x-0.5">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </span>
+        <span class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-paper/12 px-5 py-2 text-xs font-semibold tracking-[0.16em] uppercase text-paper backdrop-blur-sm transition-colors group-hover:bg-gold group-hover:text-ink">
+          <FaInstagram size={15} aria-hidden="true" />
+          <span>Watch Reels on Instagram</span>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>

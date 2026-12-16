@@ -1,0 +1,65 @@
+---
+import BloomPhoto from './BloomPhoto.astro';
+import { loveStories } from '../data/site';
+---
+
+<section
+  id="stories"
+  aria-labelledby="stories-heading"
+  class="relative bg-ink text-paper"
+>
+  <div id="stories-pin-wrap" class="relative overflow-hidden py-20 md:flex md:h-[100svh] md:flex-col md:justify-center md:py-12">
+    <div class="mx-auto mb-10 flex w-full max-w-7xl items-end justify-between px-6 sm:px-10 md:mb-8">
+      <div>
+        <p class="font-editorial text-lg text-mist md:text-xl">From a frame to a memory</p>
+        <h2
+          id="stories-heading"
+          class="font-display mt-1 text-3xl font-normal tracking-tight text-paper md:text-5xl"
+        >
+          Love Stories
+        </h2>
+      </div>
+      <span class="hidden text-xs tracking-[0.2em] uppercase text-mist md:inline">
+        Scroll reel
+      </span>
+    </div>
+
+    <!-- Desktop horizontal reel (pinned via GSAP) / Mobile stacked sticky cards -->
+    <div class="px-6 sm:px-10 md:px-0">
+      <div
+        id="stories-track"
+        class="flex flex-col gap-10 md:flex-row md:items-center md:gap-10 md:pl-[10vw] md:pr-[16vw]"
+      >
+        {
+          loveStories.map((story, idx) => (
+            <article
+              class="story-card sticky top-20 shrink-0 rounded-sm bg-ink/95 pb-4 md:static md:w-[clamp(260px,28vw,380px)] md:bg-transparent md:pb-0"
+              style={`--stack-offset: ${idx};`}
+            >
+              <BloomPhoto
+                name={story.name}
+                alt={story.alt}
+                objectPosition={story.objectPosition}
+                sizes="(max-width: 768px) 92vw, 35vw"
+                class="aspect-[4/5] w-full rounded-sm shadow-2xl"
+              />
+              <div class="mt-4 flex items-baseline justify-between gap-4 border-t border-mist/20 pt-3">
+                <div>
+                  {story.couple ? (
+                    <h3 class="font-editorial text-2xl text-gold">{story.couple}</h3>
+                  ) : (
+                    <h3 class="font-editorial text-xl text-paper">{story.category}</h3>
+                  )}
+                  <p class="mt-1 text-sm text-mist">{story.caption}</p>
+                </div>
+                <span class="text-xs tracking-[0.2em] text-mist/70">
+                  0{idx + 1}
+                </span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

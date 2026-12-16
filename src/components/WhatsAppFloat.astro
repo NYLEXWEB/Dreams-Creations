@@ -1,0 +1,18 @@
+---
+import { FaWhatsapp } from 'react-icons/fa6';
+import { site } from '../data/site';
+
+const href = `${site.whatsappUrl}?text=${encodeURIComponent(site.whatsappPrefill)}`;
+---
+
+<a
+  id="whatsapp-float"
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Dreams Creations on WhatsApp"
+  class="fixed right-5 z-30 inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ink sm:right-7"
+  style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));"
+>
+  <FaWhatsapp size={26} aria-hidden="true" />
+</a>

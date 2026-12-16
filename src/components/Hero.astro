@@ -1,0 +1,85 @@
+---
+import Photo from './Photo.astro';
+import Sparkle from './Sparkle.astro';
+import { heroPhoto, site } from '../data/site';
+---
+
+<section
+  id="top"
+  aria-label="Hero showcase"
+  class="relative min-h-[100svh] w-full overflow-hidden bg-ink text-paper"
+>
+  <!-- Framed print that expands smoothly to full bleed on scroll (never opacity: 0 on LCP) -->
+  <div
+    id="hero-stage"
+    class="relative flex min-h-[100svh] w-full items-center justify-center"
+  >
+    <div
+      id="hero-frame"
+      class="hero-frame-initial relative h-[100svh] w-full overflow-hidden will-change-[clip-path]"
+    >
+      <Photo
+        name={heroPhoto.name}
+        alt={heroPhoto.alt}
+        priority={true}
+        sizes="100vw"
+        objectPosition={heroPhoto.objectPosition}
+        class="hero-photo-img"
+      />
+      <!-- Fine hairline border visible while framed -->
+      <div
+        id="hero-mat-border"
+        class="pointer-events-none absolute inset-0 border border-paper/30 transition-opacity duration-500"
+        aria-hidden="true"
+      />
+      <!-- Bottom cinema scrim for guaranteed text legibility -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/25 to-ink/45"
+        aria-hidden="true"
+      />
+    </div>
+
+    <!-- Foreground Hero Lockup -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl flex-col items-start justify-end px-6 pt-24 pb-12 sm:px-10 md:pb-16 lg:pb-20"
+    >
+      <p class="font-editorial mb-3 text-lg tracking-wide text-mist md:text-2xl">
+        {site.signatureLine}
+      </p>
+      <h1
+        id="hero-headline"
+        class="font-display max-w-2xl text-4xl leading-[1.08] font-normal tracking-tight text-paper sm:text-5xl md:text-6xl lg:text-7xl"
+      >
+        {site.tagline}
+      </h1>
+      <div class="pointer-events-auto mt-7">
+        <a
+          href="#contact"
+          data-magnetic
+          class="btn-primary-gold inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-xs font-semibold tracking-[0.18em] uppercase"
+        >
+          <Sparkle size={14} class="text-ink" />
+          <span>Check your date</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-frame-initial {
+    clip-path: inset(11svh 6vw 16svh 6vw round 4px);
+  }
+
+  @media (min-width: 768px) {
+    .hero-frame-initial {
+      clip-path: inset(10vh 14vw 10vh 14vw round 4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-frame-initial {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>

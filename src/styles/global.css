@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --mist: #8ca1af;
+  --gold: #db8f1c;
+  --gold-deep: #8f5a0a;
+  --ink: #172027;
+  --paper: #fbfbfa;
+  --grey: #66686a;
+}
+
+@theme inline {
+  --color-mist: var(--mist);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-grey: var(--grey);
+
+  --font-display: var(--font-display);
+  --font-editorial: var(--font-editorial);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: rgba(219, 143, 28, 0.22);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Signature B&W-to-colour bloom: GPU-composited opacity crossfade */
+.bloom-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #1c262e;
+}
+
+.bloom-layer-bw {
+  filter: grayscale(1) contrast(1.06);
+}
+
+.bloom-layer-color {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.bloom-frame.is-bloomed .bloom-layer-color {
+  opacity: 1;
+}
+
+.bloom-sparkle {
+  opacity: 0;
+  transform: scale(0.7) rotate(-12deg);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bloom-frame.is-bloomed .bloom-sparkle {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Nav header transitions */
+.site-header {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Gallery unclip entrance */
+.gallery-card-media {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Marquee track */
+@keyframes strip-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: strip-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Custom gallery cursor (desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-cursor-zone {
+    cursor: none;
+  }
+
+  .gallery-cursor-zone button,
+  .gallery-cursor-zone a {
+    cursor: none;
+  }
+}
+
+/* Reduced motion & no-JS safety: all content visible & colour-safe */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bloom-layer-color {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .bloom-sparkle {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+}
+
+/* Primary CTA button micro-motion */
+.btn-primary-gold {
+  background-color: var(--gold);
+  color: var(--ink);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.btn-primary-gold:hover {
+  background-color: #e59c2e;
+  box-shadow: 0 10px 26px -8px rgba(219, 143, 28, 0.45);
+}
+
+.btn-primary-gold:active {
+  transform: scale(0.98);
+}
+
+/* Lightbox dialog animation */
+dialog.dc-lightbox[open] {
+  animation: lightbox-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

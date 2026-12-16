@@ -1,16 +1,38 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Preloader from '../components/Preloader.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import LoveStories from '../components/LoveStories.astro';
+import Gallery from '../components/Gallery.astro';
+import Films from '../components/Films.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import InstagramStrip from '../components/InstagramStrip.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Preloader />
+  <Nav />
+  <main id="main-content">
+    <Hero />
+    <Intro />
+    <LoveStories />
+    <Gallery />
+    <Films />
+    <Services />
+    <Process />
+    <InstagramStrip />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+  <script>
+    import '../scripts/interactions';
+    import '../scripts/motion';
+  </script>
+</BaseLayout>

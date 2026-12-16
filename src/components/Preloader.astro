@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../assets/brand/logo-dark.png';
+import Sparkle from './Sparkle.astro';
+---
+
+<div
+  id="preloader"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ink px-6 select-none"
+>
+  <div class="relative flex items-center gap-4 md:gap-6">
+    <span class="preloader-sparkle text-gold opacity-0" data-sparkle="left">
+      <Sparkle size={18} />
+    </span>
+    <Image
+      src={logoDark}
+      alt=""
+      width={280}
+      densities={[1, 2]}
+      loading="eager"
+      decoding="sync"
+      class="preloader-logo h-auto w-48 opacity-0 sm:w-60"
+    />
+    <span class="preloader-sparkle text-gold opacity-0" data-sparkle="right">
+      <Sparkle size={14} />
+    </span>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+---
+import { FaInstagram } from 'react-icons/fa6';
+import Photo from './Photo.astro';
+import { instagramStripPhotos, site } from '../data/site';
+---
+
+<section
+  id="instagram"
+  aria-labelledby="instagram-heading"
+  class="overflow-hidden border-t border-mist/20 bg-paper py-20 text-ink md:py-28"
+>
+  <div class="mx-auto mb-10 flex max-w-7xl flex-col justify-between gap-6 px-6 sm:px-10 md:flex-row md:items-end">
+    <div>
+      <p class="font-editorial text-lg text-gold-deep md:text-xl">{site.instagramHandle}</p>
+      <h2
+        id="instagram-heading"
+        class="font-display mt-1 text-3xl font-normal tracking-tight text-ink md:text-4xl"
+      >
+        Recent Frames
+      </h2>
+    </div>
+
+    <a
+      href={site.instagramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[44px] w-fit items-center gap-2.5 rounded-full border border-ink px-6 text-xs font-semibold tracking-[0.16em] uppercase text-ink transition-colors hover:bg-ink hover:text-paper"
+    >
+      <FaInstagram size={16} aria-hidden="true" />
+      <span>Follow on Instagram</span>
+    </a>
+  </div>
+
+  <!-- Slow continuous local marquee -->
+  <div class="marquee-wrap w-full overflow-hidden">
+    <div class="marquee-track flex gap-4 px-4">
+      {
+        instagramStripPhotos.map((item) => (
+          <a
+            href={site.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block w-52 shrink-0 overflow-hidden rounded-sm sm:w-64"
+            aria-label={`View on Instagram: ${item.alt}`}
+          >
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-sm">
+              <Photo
+                name={item.name}
+                alt={item.alt}
+                objectPosition={item.objectPosition}
+                sizes="(max-width: 640px) 220px, 260px"
+                class="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+          </a>
+        ))
+      }
+      {
+        instagramStripPhotos.map((item) => (
+          <a
+            href={site.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabindex="-1"
+            aria-hidden="true"
+            class="marquee-duplicate group block w-52 shrink-0 overflow-hidden rounded-sm sm:w-64"
+          >
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-sm">
+              <Photo
+                name={item.name}
+                alt=""
+                objectPosition={item.objectPosition}
+                sizes="(max-width: 640px) 220px, 260px"
+                class="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

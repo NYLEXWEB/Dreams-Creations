@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { FaInstagram, FaPhone, FaWhatsapp } from 'react-icons/fa6';
+import logoDark from '../assets/brand/logo-dark.png';
+import { site } from '../data/site';
+---
+
+<footer class="bg-ink px-6 pt-16 pb-12 text-paper sm:px-10">
+  <div class="mx-auto flex max-w-7xl flex-col gap-12">
+    <div class="flex flex-col items-start justify-between gap-8 border-b border-mist/20 pb-12 md:flex-row md:items-center">
+      <div class="flex flex-col gap-3">
+        <Image
+          src={logoDark}
+          alt={`${site.brand} ${site.subtitle}`}
+          width={180}
+          densities={[1, 2]}
+          class="h-12 w-auto object-contain"
+        />
+        <p class="font-editorial text-xl text-mist">{site.tagline}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={`${site.whatsappUrl}?text=${encodeURIComponent(site.whatsappPrefill)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+        >
+          <FaWhatsapp size={15} aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+        <a
+          href={site.phoneHref}
+          aria-label="Call Dreams Creations"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+        >
+          <FaPhone size={13} aria-hidden="true" />
+          <span>{site.whatsappNumber}</span>
+        </a>
+        <a
+          href={site.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Dreams Creations on Instagram"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+        >
+          <FaInstagram size={15} aria-hidden="true" />
+          <span>{site.instagramHandle}</span>
+        </a>
+        {
+          site.facebookUrl && (
+            <a
+              href={site.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper"
+            >
+              Facebook
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-4 text-xs text-mist sm:flex-row sm:items-center">
+      <p>&copy; {new Date().getFullYear()} {site.brand}. {site.serviceSummary}.</p>
+      {site.address && <p>{site.address}</p>}
+      {site.email && <p>{site.email}</p>}
+    </div>
+  </div>
+</footer>

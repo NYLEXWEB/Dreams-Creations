@@ -1,0 +1,55 @@
+---
+import Photo from './Photo.astro';
+import Sparkle from './Sparkle.astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  objectPosition?: string;
+  sizes?: string;
+  class?: string;
+  imgClass?: string;
+  showSparkle?: boolean;
+}
+
+const {
+  name,
+  alt,
+  objectPosition = '50% 35%',
+  sizes = '(max-width:768px) 100vw, 50vw',
+  class: wrapperClass = '',
+  imgClass = '',
+  showSparkle = true,
+} = Astro.props;
+---
+
+<div class={`bloom-frame ${wrapperClass}`} data-bloom>
+  <!-- Base black-and-white frame -->
+  <Photo
+    name={name}
+    alt={alt}
+    sizes={sizes}
+    objectPosition={objectPosition}
+    class={`bloom-layer-bw ${imgClass}`}
+  />
+  <!-- Full-colour frame cross-faded via GPU opacity when centred -->
+  <div class="bloom-layer-color pointer-events-none" aria-hidden="true">
+    <Photo
+      name={name}
+      alt=""
+      sizes={sizes}
+      objectPosition={objectPosition}
+      class={imgClass}
+    />
+  </div>
+  {
+    showSparkle && (
+      <span
+        class="bloom-sparkle pointer-events-none absolute top-3.5 right-3.5 z-10 inline-flex items-center justify-center rounded-full bg-ink/45 p-1.5 text-gold backdrop-blur-[2px]"
+        aria-hidden="true"
+      >
+        <Sparkle size={12} />
+      </span>
+    )
+  }
+</div>

@@ -1,0 +1,94 @@
+---
+import { processSteps } from '../data/site';
+---
+
+<section
+  id="process"
+  aria-labelledby="process-heading"
+  class="bg-ink px-6 py-24 text-paper sm:px-10 md:py-32"
+>
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-14 flex flex-col justify-between gap-4 md:mb-20 md:flex-row md:items-end">
+      <div>
+        <p class="font-editorial text-lg text-mist md:text-xl">Quiet craft, start to finish</p>
+        <h2
+          id="process-heading"
+          class="font-display mt-1 text-3xl font-normal tracking-tight text-paper md:text-5xl"
+        >
+          How It Works
+        </h2>
+      </div>
+      <p class="text-xs tracking-[0.14em] uppercase text-mist">
+        Confirmed with every couple on booking
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Connecting line drawing on scroll (desktop horizontal / mobile vertical) -->
+      <svg
+        aria-hidden="true"
+        class="pointer-events-none absolute top-5 left-0 hidden h-2 w-full md:block"
+        preserveAspectRatio="none"
+        viewBox="0 0 1000 4"
+      >
+        <line x1="0" y1="2" x2="1000" y2="2" stroke="rgba(140,161,175,0.22)" stroke-width="1.5" />
+        <line
+          id="process-line-desktop"
+          x1="0"
+          y1="2"
+          x2="1000"
+          y2="2"
+          stroke="#DB8F1C"
+          stroke-width="1.5"
+          stroke-dasharray="1000"
+          stroke-dashoffset="1000"
+        />
+      </svg>
+
+      <div class="relative grid grid-cols-1 gap-10 pl-8 md:grid-cols-4 md:gap-8 md:pl-0">
+        <!-- Mobile vertical connector line -->
+        <svg
+          aria-hidden="true"
+          class="pointer-events-none absolute top-2 bottom-2 left-2.5 w-2 md:hidden"
+          preserveAspectRatio="none"
+          viewBox="0 0 4 1000"
+        >
+          <line x1="2" y1="0" x2="2" y2="1000" stroke="rgba(140,161,175,0.22)" stroke-width="1.5" />
+          <line
+            id="process-line-mobile"
+            x1="2"
+            y1="0"
+            x2="2"
+            y2="1000"
+            stroke="#DB8F1C"
+            stroke-width="1.5"
+            stroke-dasharray="1000"
+            stroke-dashoffset="1000"
+          />
+        </svg>
+
+        {
+          processSteps.map((step) => (
+            <article class="relative md:pt-12">
+              <span
+                class="absolute top-1.5 -left-8 flex h-5 w-5 items-center justify-center rounded-full border border-gold bg-ink md:top-3 md:left-0"
+                aria-hidden="true"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-gold" />
+              </span>
+              <span class="text-xs font-semibold tracking-[0.22em] text-gold">
+                {step.number}
+              </span>
+              <h3 class="font-display mt-2 text-2xl font-normal text-paper">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-mist">
+                {step.note}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

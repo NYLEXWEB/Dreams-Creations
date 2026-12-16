@@ -1,0 +1,86 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.fullTitle, description = site.description } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${site.brand} | ${site.subtitle}`,
+  description: site.serviceSummary,
+  telephone: site.whatsappNumber,
+  sameAs: [site.instagramUrl],
+  areaServed: {
+    '@type': 'Country',
+    name: 'India',
+  },
+  url: Astro.url.href,
+};
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.isPreview && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#172027" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Astro Fonts API: only used weights, preloaded for display & body -->
+    <Font cssVariable="--font-display" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-editorial" />
+    <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      try {
+        if (
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          sessionStorage.getItem('dc-intro-seen') === '1'
+        ) {
+          document.documentElement.classList.add('skip-preloader');
+        }
+      } catch {}
+    </script>
+
+    <style is:inline>
+      .no-js .bloom-layer-color {
+        opacity: 1 !important;
+      }
+      .no-js #preloader,
+      .skip-preloader #preloader {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-paper text-ink antialiased">
+    <slot />
+  </body>
+</html>
