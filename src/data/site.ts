@@ -62,9 +62,9 @@ export const site = {
 } as const;
 
 export const heroPhoto = {
-  name: 'hero-cinema.jpg',
-  alt: 'Indian bride in ivory and antique-gold Kanjeevaram saree with rim-lit veil and groom in navy sherwani smiling close together at twilight surrounded by warm golden bokeh lights',
-  objectPosition: '66% 28%',
+  name: 'og-image.png',
+  alt: 'Professional cinema camera and luxury open wedding silhouette album on a wooden table beside white roses and glowing vintage Edison bulbs',
+  objectPosition: '74% 62%',
 } as const;
 
 /**
