@@ -5,7 +5,7 @@ import { processSteps } from '../data/site';
 <section
   id="process"
   aria-labelledby="process-heading"
-  class="bg-ink px-6 py-24 text-paper sm:px-10 md:py-32"
+  class="overflow-hidden bg-ink px-6 py-24 text-paper sm:px-10 md:py-32"
 >
   <div class="mx-auto max-w-7xl">
     <div class="mb-14 flex flex-col justify-between gap-4 md:mb-20 md:flex-row md:items-end">
@@ -23,8 +23,8 @@ import { processSteps } from '../data/site';
       </p>
     </div>
 
-    <div class="relative">
-      <!-- Connecting line drawing on scroll (desktop horizontal / mobile vertical) -->
+    <div class="relative overflow-hidden">
+      <!-- Desktop horizontal connecting line -->
       <svg
         aria-hidden="true"
         class="pointer-events-none absolute top-5 left-0 hidden h-2 w-full md:block"
@@ -45,28 +45,32 @@ import { processSteps } from '../data/site';
         />
       </svg>
 
-      <div class="relative grid grid-cols-1 gap-10 pl-8 md:grid-cols-4 md:gap-8 md:pl-0">
-        <!-- Mobile vertical connector line -->
+      <!-- Mobile vertical connecting line bounded cleanly inside step 1..4 -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-4 bottom-8 left-2.5 w-0.5 overflow-hidden md:hidden"
+      >
         <svg
-          aria-hidden="true"
-          class="pointer-events-none absolute top-2 bottom-2 left-2.5 w-2 md:hidden"
+          class="block h-full w-full"
           preserveAspectRatio="none"
-          viewBox="0 0 4 1000"
+          viewBox="0 0 4 100"
         >
-          <line x1="2" y1="0" x2="2" y2="1000" stroke="rgba(140,161,175,0.22)" stroke-width="1.5" />
+          <line x1="2" y1="0" x2="2" y2="100" stroke="rgba(140,161,175,0.22)" stroke-width="2" />
           <line
             id="process-line-mobile"
             x1="2"
             y1="0"
             x2="2"
-            y2="1000"
+            y2="100"
             stroke="#DB8F1C"
-            stroke-width="1.5"
-            stroke-dasharray="1000"
-            stroke-dashoffset="1000"
+            stroke-width="2"
+            stroke-dasharray="100"
+            stroke-dashoffset="100"
           />
         </svg>
+      </div>
 
+      <div class="relative grid grid-cols-1 gap-10 pl-8 md:grid-cols-4 md:gap-8 md:pl-0">
         {
           processSteps.map((step) => (
             <article class="relative md:pt-12">

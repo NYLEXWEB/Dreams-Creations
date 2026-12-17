@@ -23,7 +23,6 @@ function runPreloader(): void {
     preloader.style.display = 'none';
   };
 
-  // Fail-safe so curtain never exceeds ~1.2 s
   const failsafe = window.setTimeout(() => {
     gsap.to(preloader, {
       yPercent: -100,
@@ -63,18 +62,9 @@ function setupHeaderScrollState(): void {
   const header = document.getElementById('site-header');
   if (!header) return;
 
-  let lastY = window.scrollY;
-
+  // Sticky navbar stays visible at top at all times (never hides on scroll down)
   const update = () => {
-    const y = window.scrollY;
-    header.dataset.scrolled = y > 80 ? 'true' : 'false';
-
-    if (y > 180 && y > lastY + 6) {
-      header.classList.add('is-hidden');
-    } else if (y < lastY - 4 || y <= 140) {
-      header.classList.remove('is-hidden');
-    }
-    lastY = y;
+    header.dataset.scrolled = window.scrollY > 80 ? 'true' : 'false';
   };
 
   window.addEventListener('scroll', update, { passive: true });
@@ -93,7 +83,7 @@ function setupBloomObserver(elements: Element[]): () => void {
         entry.target.classList.toggle('is-bloomed', entry.isIntersecting);
       });
     },
-    { rootMargin: '-22% 0px -22% 0px', threshold: 0.05 },
+    { rootMargin: '-18% 0px -18% 0px', threshold: 0.05 },
   );
 
   elements.forEach((el) => io.observe(el));
@@ -107,7 +97,6 @@ function setupDesktopCursorAndMagnetics(): () => void {
 
   const cleanups: Array<() => void> = [];
 
-  // Custom "View" cursor strictly over gallery grid
   const galleryGrid = document.getElementById('gallery-grid');
   const cursor = document.getElementById('gallery-cursor');
   if (galleryGrid && cursor) {
@@ -134,7 +123,6 @@ function setupDesktopCursorAndMagnetics(): () => void {
     });
   }
 
-  // Subtle magnetic primary buttons
   document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
     const onMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();
@@ -169,7 +157,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
-  // Smooth anchor scrolling via Lenis
   const anchorListeners: Array<[HTMLAnchorElement, (e: Event) => void]> = [];
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
     const handler = (e: Event) => {
@@ -184,33 +171,25 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     anchorListeners.push([anchor, handler]);
   });
 
-  // 1. Hero framed print -> full bleed expansion
+  // 1. Hero full-bleed background gentle depth zoom on scroll
   const heroStage = document.getElementById('hero-stage');
-  const heroFrame = document.getElementById('hero-frame');
-  const heroBorder = document.getElementById('hero-mat-border');
-  if (heroStage && heroFrame) {
-    gsap.to(heroFrame, {
-      clipPath: 'inset(0vh 0vw 0vh 0vw round 0px)',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroStage,
-        start: 'top top',
-        end: 'bottom top+=220',
-        scrub: true,
-      },
-    });
-    if (heroBorder) {
-      gsap.to(heroBorder, {
-        opacity: 0,
+  const heroBg = document.getElementById('hero-bg-wrap');
+  if (heroStage && heroBg) {
+    gsap.fromTo(
+      heroBg,
+      { scale: 1, yPercent: 0 },
+      {
+        scale: 1.07,
+        yPercent: 6,
         ease: 'none',
         scrollTrigger: {
           trigger: heroStage,
           start: 'top top',
-          end: 'center top',
+          end: 'bottom top',
           scrub: true,
         },
-      });
-    }
+      },
+    );
   }
 
   // 2. Hero line-by-line headline + Intro word lighting after fonts settle
@@ -256,17 +235,13 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     ScrollTrigger.refresh();
   });
 
-  // 3. Love Stories: Desktop pinned horizontal reel + B&W-to-colour bloom
+  // 3. Love Stories: Pinned horizontal reel moving right-to-left on BOTH mobile and desktop!
   const storiesWrap = document.getElementById('stories-pin-wrap');
   const storiesTrack = document.getElementById('stories-track');
   const storyBlooms = Array.from(document.querySelectorAll('#stories [data-bloom]'));
-  const desktopStories = gsap.matchMedia();
-
-  desktopStories.add('(min-width: 768px)', () => {
-    if (!storiesWrap || !storiesTrack) return;
-
+  if (storiesWrap && storiesTrack) {
     const getScrollDistance = () =>
-      Math.max(0, storiesTrack.scrollWidth - window.innerWidth + 80);
+      Math.max(0, storiesTrack.scrollWidth - window.innerWidth + 40);
 
     const horizontalTween = gsap.to(storiesTrack, {
       x: () => -getScrollDistance(),
@@ -284,23 +259,15 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       ScrollTrigger.create({
         trigger: bloom,
         containerAnimation: horizontalTween,
-        start: 'left 68%',
-        end: 'right 32%',
+        start: 'left 75%',
+        end: 'right 25%',
         onEnter: () => bloom.classList.add('is-bloomed'),
         onEnterBack: () => bloom.classList.add('is-bloomed'),
         onLeave: () => bloom.classList.remove('is-bloomed'),
         onLeaveBack: () => bloom.classList.remove('is-bloomed'),
       });
     });
-
-    return () => {
-      storyBlooms.forEach((b) => b.classList.remove('is-bloomed'));
-    };
-  });
-
-  desktopStories.add('(max-width: 767px)', () => {
-    return setupBloomObserver(storyBlooms);
-  });
+  }
 
   // 4. Gallery: Curtain unclip + B&W-to-colour bloom
   const galleryMedia = document.querySelectorAll<HTMLElement>('.gallery-card-media');
@@ -314,7 +281,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         ease: 'power3.out',
         scrollTrigger: {
           trigger: card,
-          start: 'top 86%',
+          start: 'top 88%',
           once: true,
         },
       },
@@ -343,7 +310,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     );
   }
 
-  // 6. How It Works: Connector line draw on scroll
+  // 6. How It Works: Connector line draw on scroll (desktop & mobile)
   const lineDesktop = document.getElementById('process-line-desktop');
   const lineMobile = document.getElementById('process-line-mobile');
   [lineDesktop, lineMobile].forEach((line) => {
@@ -370,7 +337,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   return () => {
     cleanupCursor();
     cleanupGalleryBloom();
-    desktopStories.revert();
     splitInstances.forEach((s) => s.revert());
     anchorListeners.forEach(([a, h]) => a.removeEventListener('click', h));
     window.removeEventListener('dc:gallery-filter', onFilterRefresh);

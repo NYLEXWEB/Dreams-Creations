@@ -3,10 +3,9 @@ import { FaInstagram, FaPhone, FaWhatsapp } from 'react-icons/fa6';
 import Sparkle from './Sparkle.astro';
 import { site } from '../data/site';
 
-const hasMapQuery = Boolean(site.mapQuery && site.mapQuery.trim().length > 0);
-const mapEmbedUrl = hasMapQuery
-  ? `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`
-  : '';
+const mapQuery = site.mapQuery && site.mapQuery.trim().length > 0 ? site.mapQuery.trim() : 'India';
+const zoom = mapQuery === 'India' ? 4 : 14;
+const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=${zoom}&output=embed`;
 ---
 
 <section
@@ -15,7 +14,7 @@ const mapEmbedUrl = hasMapQuery
   class="border-t border-mist/25 bg-paper px-6 py-24 text-ink sm:px-10 md:py-32"
 >
   <div class="mx-auto grid max-w-7xl grid-cols-1 gap-16 lg:grid-cols-12">
-    <!-- Left column: Direct details + Map / India coverage panel -->
+    <!-- Left column: Direct details + Google Map panel -->
     <div class="flex flex-col justify-between gap-10 lg:col-span-5">
       <div>
         <p class="font-editorial text-lg text-gold-deep md:text-xl">Reserve your date</p>
@@ -59,32 +58,21 @@ const mapEmbedUrl = hasMapQuery
         </div>
       </div>
 
-      <!-- Map panel (lazy-loaded iframe when mapQuery set; honest India coverage panel when empty) -->
-      <div class="overflow-hidden rounded-sm border border-mist/30 bg-ink text-paper">
-        {
-          hasMapQuery ? (
-            <div class="aspect-[16/10] w-full" data-lazy-map data-map-src={mapEmbedUrl}>
-              <div class="flex h-full items-center justify-center p-6 text-xs tracking-[0.16em] uppercase text-mist">
-                Loading studio location...
-              </div>
-            </div>
-          ) : (
-            <div class="flex flex-col justify-between gap-4 p-6 sm:p-8">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold">
-                  Location
-                </span>
-                <span class="text-[11px] tracking-[0.16em] uppercase text-mist">IN</span>
-              </div>
-              <p class="font-editorial text-2xl text-paper">
-                Serving weddings across India
-              </p>
-              <p class="text-xs leading-relaxed text-mist">
-                Available for ceremonies, intimate elopements, and destination celebrations across India.
-              </p>
-            </div>
-          )
-        }
+      <!-- Google Map panel (lazy-loaded iframe when near viewport) -->
+      <div class="overflow-hidden rounded-sm border border-mist/35 bg-ink text-paper">
+        <div class="flex items-center justify-between border-b border-mist/20 px-5 py-3">
+          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold">
+            Location
+          </span>
+          <span class="text-[11px] tracking-[0.14em] uppercase text-mist">
+            {site.address ? site.address : 'Serving weddings across India'}
+          </span>
+        </div>
+        <div class="aspect-[16/10] w-full bg-ink/90" data-lazy-map data-map-src={mapEmbedUrl}>
+          <div class="flex h-full items-center justify-center p-6 text-xs tracking-[0.16em] uppercase text-mist">
+            Loading Google Map...
+          </div>
+        </div>
       </div>
     </div>
 

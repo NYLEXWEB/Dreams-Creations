@@ -111,7 +111,6 @@ function setupServices(): void {
     });
   });
 
-  // Scroll-linked active highlight on smaller screens
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -127,6 +126,57 @@ function setupServices(): void {
     );
     rows.forEach((row) => observer.observe(row));
   }
+}
+
+function setupInstagramCards(): void {
+  const section = document.getElementById('instagram');
+  if (!section) return;
+
+  section.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+
+    const likeBtn = target.closest<HTMLButtonElement>('[data-ig-like]');
+    if (likeBtn) {
+      const pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      const next = !pressed;
+      likeBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      const card = likeBtn.closest('.ig-post-card');
+      const countEl = card?.querySelector('.ig-likes-count');
+      const base = Number(likeBtn.dataset.baseLikes ?? 0);
+      if (countEl) {
+        countEl.textContent = `${(base + (next ? 1 : 0)).toLocaleString()} likes`;
+      }
+      return;
+    }
+
+    const saveBtn = target.closest<HTMLButtonElement>('[data-ig-save]');
+    if (saveBtn) {
+      const pressed = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      return;
+    }
+
+    const shareBtn = target.closest<HTMLButtonElement>('[data-ig-share]');
+    if (shareBtn) {
+      const url = shareBtn.dataset.shareUrl ?? site.instagramUrl;
+      const card = shareBtn.closest('.ig-post-card');
+      const status = card?.querySelector<HTMLElement>('[data-ig-share-status]');
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: site.brand, url });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+          if (status) {
+            status.textContent = 'Copied';
+            window.setTimeout(() => {
+              status.textContent = 'Instagram';
+            }, 1800);
+          }
+        }
+      } catch {}
+    }
+  });
 }
 
 function setupContactForm(): void {
@@ -259,7 +309,7 @@ function setupLazyMap(): void {
       if (!entries[0]?.isIntersecting) return;
       const iframe = document.createElement('iframe');
       iframe.src = src;
-      iframe.title = 'Dreams Creations studio location map';
+      iframe.title = 'Dreams Creations location on Google Maps';
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
       iframe.className = 'h-full w-full border-0';
@@ -274,6 +324,7 @@ function setupLazyMap(): void {
 setupMobileMenu();
 setupGalleryFiltersAndLightbox();
 setupServices();
+setupInstagramCards();
 setupContactForm();
 setupWhatsAppFloatGuard();
 setupLazyMap();

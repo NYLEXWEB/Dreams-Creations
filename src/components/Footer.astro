@@ -2,71 +2,111 @@
 import { Image } from 'astro:assets';
 import { FaInstagram, FaPhone, FaWhatsapp } from 'react-icons/fa6';
 import logoDark from '../assets/brand/logo-dark.png';
+import Sparkle from './Sparkle.astro';
 import { site } from '../data/site';
+
+const quickLinks = [
+  { href: '#stories', label: 'Love Stories' },
+  { href: '#gallery', label: 'Selected Gallery' },
+  { href: '#films', label: 'Wedding Films' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'How It Works' },
+  { href: '#reviews', label: 'Google Reviews' },
+];
 ---
 
 <footer class="bg-ink px-6 pt-16 pb-12 text-paper sm:px-10">
   <div class="mx-auto flex max-w-7xl flex-col gap-12">
-    <div class="flex flex-col items-start justify-between gap-8 border-b border-mist/20 pb-12 md:flex-row md:items-center">
-      <div class="flex flex-col gap-3">
+    <div class="grid grid-cols-1 gap-10 border-b border-mist/20 pb-12 md:grid-cols-12">
+      <!-- Brand column -->
+      <div class="flex flex-col gap-4 md:col-span-5">
         <Image
           src={logoDark}
           alt={`${site.brand} ${site.subtitle}`}
           width={180}
           densities={[1, 2]}
-          class="h-12 w-auto object-contain"
+          class="h-12 w-auto self-start object-contain"
         />
-        <p class="font-editorial text-xl text-mist">{site.tagline}</p>
+        <p class="font-editorial text-2xl text-paper">{site.tagline}</p>
+        <p class="max-w-sm text-sm leading-relaxed text-mist">
+          {site.serviceSummary}. Quiet documentary craft and timeless wedding cinema crafted across India.
+        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <a
-          href={`${site.whatsappUrl}?text=${encodeURIComponent(site.whatsappPrefill)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
-        >
-          <FaWhatsapp size={15} aria-hidden="true" />
-          <span>WhatsApp</span>
-        </a>
-        <a
-          href={site.phoneHref}
-          aria-label="Call Dreams Creations"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
-        >
-          <FaPhone size={13} aria-hidden="true" />
-          <span>{site.whatsappNumber}</span>
-        </a>
-        <a
-          href={site.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Follow Dreams Creations on Instagram"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
-        >
-          <FaInstagram size={15} aria-hidden="true" />
-          <span>{site.instagramHandle}</span>
-        </a>
-        {
-          site.facebookUrl && (
+      <!-- Quick navigation column -->
+      <div class="md:col-span-3">
+        <h3 class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold">
+          Explore
+        </h3>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-1">
+          {
+            quickLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[36px] items-center text-sm text-mist transition-colors hover:text-paper"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Connect column -->
+      <div class="flex flex-col justify-between gap-6 md:col-span-4">
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold">
+            Connect
+          </h3>
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
             <a
-              href={site.facebookUrl}
+              href={`${site.whatsappUrl}?text=${encodeURIComponent(site.whatsappPrefill)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center rounded-full border border-mist/30 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper"
+              aria-label="Chat on WhatsApp"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-4 text-xs font-semibold tracking-[0.12em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
             >
-              Facebook
+              <FaWhatsapp size={15} aria-hidden="true" />
+              <span>WhatsApp</span>
             </a>
-          )
-        }
+            <a
+              href={site.phoneHref}
+              aria-label="Call Dreams Creations"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-4 text-xs font-semibold tracking-[0.12em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+            >
+              <FaPhone size={13} aria-hidden="true" />
+              <span>{site.whatsappNumber}</span>
+            </a>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Dreams Creations on Instagram"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/30 px-4 text-xs font-semibold tracking-[0.12em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+            >
+              <FaInstagram size={15} aria-hidden="true" />
+              <span>{site.instagramHandle}</span>
+            </a>
+          </div>
+          {site.address && <p class="mt-3 text-xs text-mist">{site.address}</p>}
+          {site.email && <p class="mt-1 text-xs text-mist">{site.email}</p>}
+        </div>
+
+        <a
+          href="#contact"
+          class="btn-primary-gold inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full px-6 text-xs font-semibold tracking-[0.16em] uppercase"
+        >
+          <Sparkle size={13} class="text-ink" />
+          <span>Check your date</span>
+        </a>
       </div>
     </div>
 
-    <div class="flex flex-col items-start justify-between gap-4 text-xs text-mist sm:flex-row sm:items-center">
-      <p>&copy; {new Date().getFullYear()} {site.brand}. {site.serviceSummary}.</p>
-      {site.address && <p>{site.address}</p>}
-      {site.email && <p>{site.email}</p>}
+    <div class="flex flex-col items-start justify-between gap-3 text-xs text-mist sm:flex-row sm:items-center">
+      <p>&copy; {new Date().getFullYear()} {site.brand} &middot; {site.subtitle}</p>
+      <p class="font-editorial text-sm text-mist/90">{site.signatureLine}</p>
     </div>
   </div>
 </footer>

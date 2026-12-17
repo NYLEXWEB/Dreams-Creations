@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { FaWhatsapp } from 'react-icons/fa6';
 import logoDark from '../assets/brand/logo-dark.png';
 import logoLight from '../assets/brand/logo-light.png';
 import { site } from '../data/site';
@@ -10,6 +10,7 @@ const navLinks = [
   { href: '#gallery', label: 'Gallery' },
   { href: '#films', label: 'Films' },
   { href: '#services', label: 'Services' },
+  { href: '#reviews', label: 'Reviews' },
   { href: '#contact', label: 'Enquire' },
 ];
 ---
@@ -44,7 +45,7 @@ const navLinks = [
       />
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+    <nav aria-label="Primary navigation" class="hidden items-center gap-6 lg:flex">
       {
         navLinks.map((link) => (
           <a
@@ -55,14 +56,24 @@ const navLinks = [
           </a>
         ))
       }
+      <!-- Full-rounded original Instagram colour badge -->
       <a
         href={site.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Dreams Creations on Instagram"
-        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-gold"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-transform duration-200 hover:scale-105"
       >
-        <FaInstagram size={18} aria-hidden="true" />
+        <span
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm"
+          style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.6" cy="6.4" r="1.1" fill="#ffffff" stroke="none" />
+          </svg>
+        </span>
       </a>
       <a
         href="#contact"
@@ -78,9 +89,18 @@ const navLinks = [
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Dreams Creations on Instagram"
-        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-gold"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-transform duration-200 hover:scale-105"
       >
-        <FaInstagram size={19} aria-hidden="true" />
+        <span
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm"
+          style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.6" cy="6.4" r="1.1" fill="#ffffff" stroke="none" />
+          </svg>
+        </span>
       </a>
       <button
         id="menu-toggle"
@@ -129,7 +149,7 @@ const navLinks = [
       navLinks.map((link, i) => (
         <a
           href={link.href}
-          class="mobile-nav-link font-display flex min-h-[52px] items-baseline gap-4 border-b border-mist/15 py-3 text-3xl text-paper transition-colors hover:text-gold"
+          class="mobile-nav-link font-display flex min-h-[50px] items-baseline gap-4 border-b border-mist/15 py-2.5 text-2xl text-paper transition-colors hover:text-gold sm:text-3xl"
         >
           <span class="font-body text-xs tracking-[0.2em] text-mist">0{i + 1}</span>
           <span>{link.label}</span>
@@ -156,7 +176,6 @@ const navLinks = [
         rel="noopener noreferrer"
         class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mist/35 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper"
       >
-        <FaInstagram size={16} aria-hidden="true" />
         Instagram
       </a>
     </div>
@@ -165,7 +184,7 @@ const navLinks = [
 
 <style>
   :global(#site-header[data-scrolled='true']) {
-    background-color: rgba(251, 251, 250, 0.94);
+    background-color: rgba(251, 251, 250, 0.96);
     color: var(--ink);
     border-color: rgba(140, 161, 175, 0.25);
     backdrop-filter: blur(12px);

@@ -1,0 +1,95 @@
+---
+import { googleReviews, site } from '../data/site';
+---
+
+<section
+  id="reviews"
+  aria-labelledby="reviews-heading"
+  class="bg-ink px-6 py-24 text-paper sm:px-10 md:py-32"
+>
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-12 flex flex-col justify-between gap-6 border-b border-mist/20 pb-8 md:mb-16 md:flex-row md:items-end">
+      <div>
+        <div class="flex items-center gap-3">
+          <!-- Multi-colour Google "G" emblem -->
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-paper p-1.5 shadow-sm">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z" />
+            </svg>
+          </span>
+          <span class="font-editorial text-lg text-mist md:text-xl">Google Reviews</span>
+        </div>
+        <h2
+          id="reviews-heading"
+          class="font-display mt-2 text-3xl font-normal tracking-tight text-paper md:text-5xl"
+        >
+          Kind Words
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex items-center gap-2 rounded-full border border-mist/25 bg-paper/5 px-4 py-2">
+          <span class="text-sm font-semibold text-paper">{googleReviews.ratingSummary}</span>
+          <div class="flex items-center gap-0.5 text-gold" aria-label="5 out of 5 stars">
+            {
+              Array.from({ length: 5 }).map(() => (
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 0 0-1.176 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957Z" />
+                </svg>
+              ))
+            }
+          </div>
+          <span class="text-[11px] tracking-[0.12em] uppercase text-mist">
+            {googleReviews.isPlaceholder ? 'Preview Layout' : 'Verified Google'}
+          </span>
+        </div>
+
+        <a
+          href={googleReviews.profileUrl || site.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center rounded-full border border-mist/35 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-paper transition-colors hover:border-gold hover:text-gold"
+        >
+          View on Google
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+      {
+        googleReviews.items.map((rev) => (
+          <article class="flex flex-col justify-between gap-6 rounded-sm border border-mist/20 bg-paper/[0.03] p-6 sm:p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1 text-gold" aria-label={`${rev.stars} out of 5 stars`}>
+                  {
+                    Array.from({ length: rev.stars }).map(() => (
+                      <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 0 0-1.176 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957Z" />
+                      </svg>
+                    ))
+                  }
+                </div>
+                <span class="text-[10px] tracking-[0.16em] uppercase text-mist">Google</span>
+              </div>
+
+              <blockquote class="font-editorial mt-5 text-xl leading-relaxed text-paper/95 sm:text-2xl">
+                &ldquo;{rev.quote}&rdquo;
+              </blockquote>
+            </div>
+
+            <div class="border-t border-mist/15 pt-4">
+              <p class="text-sm font-semibold text-paper">{rev.author}</p>
+              <p class="mt-0.5 text-xs tracking-[0.1em] uppercase text-mist">
+                {rev.occasion}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

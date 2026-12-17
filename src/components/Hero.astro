@@ -9,50 +9,45 @@ import { heroPhoto, site } from '../data/site';
   aria-label="Hero showcase"
   class="relative min-h-[100svh] w-full overflow-hidden bg-ink text-paper"
 >
-  <!-- Framed print that expands smoothly to full bleed on scroll (never opacity: 0 on LCP) -->
-  <div
-    id="hero-stage"
-    class="relative flex min-h-[100svh] w-full items-center justify-center"
-  >
+  <!-- Full-bleed full-background generated hero showcase (LCP: never opacity: 0) -->
+  <div id="hero-stage" class="relative flex min-h-[100svh] w-full items-end">
     <div
-      id="hero-frame"
-      class="hero-frame-initial relative h-[100svh] w-full overflow-hidden will-change-[clip-path]"
+      id="hero-bg-wrap"
+      class="absolute inset-0 h-full w-full overflow-hidden will-change-transform"
     >
       <Photo
         name={heroPhoto.name}
         alt={heroPhoto.alt}
         priority={true}
         sizes="100vw"
-        objectPosition={heroPhoto.objectPosition}
-        class="hero-photo-img"
+        objectPosition=""
+        class="object-[68%_24%] md:object-[64%_28%]"
       />
-      <!-- Fine hairline border visible while framed -->
+      <!-- Atmospheric dark vignette protecting typography & navbar contrast without hiding couple -->
       <div
-        id="hero-mat-border"
-        class="pointer-events-none absolute inset-0 border border-paper/30 transition-opacity duration-500"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/35 to-transparent"
         aria-hidden="true"
       />
-      <!-- Bottom cinema scrim for guaranteed text legibility -->
       <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/25 to-ink/45"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-ink/50"
         aria-hidden="true"
       />
     </div>
 
     <!-- Foreground Hero Lockup -->
     <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl flex-col items-start justify-end px-6 pt-24 pb-12 sm:px-10 md:pb-16 lg:pb-20"
+      class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start justify-end px-6 pt-32 pb-14 sm:px-10 md:pb-20 lg:pb-24"
     >
       <p class="font-editorial mb-3 text-lg tracking-wide text-mist md:text-2xl">
         {site.signatureLine}
       </p>
       <h1
         id="hero-headline"
-        class="font-display max-w-2xl text-4xl leading-[1.08] font-normal tracking-tight text-paper sm:text-5xl md:text-6xl lg:text-7xl"
+        class="font-display max-w-xl text-4xl leading-[1.08] font-normal tracking-tight text-paper sm:text-5xl md:text-6xl lg:text-7xl"
       >
         {site.tagline}
       </h1>
-      <div class="pointer-events-auto mt-7">
+      <div class="mt-7">
         <a
           href="#contact"
           data-magnetic
@@ -65,21 +60,3 @@ import { heroPhoto, site } from '../data/site';
     </div>
   </div>
 </section>
-
-<style>
-  .hero-frame-initial {
-    clip-path: inset(11svh 6vw 16svh 6vw round 4px);
-  }
-
-  @media (min-width: 768px) {
-    .hero-frame-initial {
-      clip-path: inset(10vh 14vw 10vh 14vw round 4px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-frame-initial {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-</style>

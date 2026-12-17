@@ -44,5 +44,5 @@ const widths = [480, 768, 1200, 1800].filter((w) => w <= src.width);
   decoding="async"
   pictureAttributes={{ class: `block w-full h-full ${pictureClass}` }}
   class={`block w-full h-full object-cover ${imgClass}`}
-  style={`object-position: ${objectPosition};`}
+  style={objectPosition ? `object-position: ${objectPosition};` : undefined}
 />

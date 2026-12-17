@@ -62,9 +62,9 @@ export const site = {
 } as const;
 
 export const heroPhoto = {
-  name: 'IMG_20261216_201744_921.jpg',
-  alt: 'Bride in ivory embroidered saree with long flowing veil resting against groom in silver-grey three-piece suit amidst misty green trees',
-  objectPosition: '38% 36%',
+  name: 'hero-cinema.jpg',
+  alt: 'Indian bride in ivory and antique-gold Kanjeevaram saree with rim-lit veil and groom in navy sherwani smiling close together at twilight surrounded by warm golden bokeh lights',
+  objectPosition: '66% 28%',
 } as const;
 
 /**
@@ -296,6 +296,45 @@ export const processSteps: ProcessStep[] = [
     note: 'Hand-graded frames and cinema reels crafted to outlast trends.',
   },
 ];
+
+export interface GoogleReviewItem {
+  author: string;
+  occasion: string;
+  stars: number;
+  quote: string;
+}
+
+/**
+ * Preview layout for Google Reviews — replace with real Google Business Profile reviews & link before launch.
+ */
+export const googleReviews = {
+  isPlaceholder: true,
+  ratingSummary: '5.0',
+  profileUrl: '' as string,
+  items: [
+    {
+      author: 'Arya & Jinu',
+      occasion: 'Wedding Photography & Film',
+      stars: 5,
+      quote:
+        'They moved so quietly through every ritual that we forgot the cameras were even there — yet every stolen glance and laugh came back feeling like cinema.',
+    },
+    {
+      author: 'Meera & Karthik',
+      occasion: 'Engagement & Reception',
+      stars: 5,
+      quote:
+        'The black-and-white frames and warm colour grading feel timeless. Watching our highlight film still brings our families to tears.',
+    },
+    {
+      author: 'Neha & Arjun',
+      occasion: 'Pre-Wedding & Wedding',
+      stars: 5,
+      quote:
+        'Calm direction, effortless punctuality, and frames that look like fine art prints rather than posed snapshots.',
+    },
+  ] as GoogleReviewItem[],
+};
 
 export const instagramStripPhotos = [
   {
